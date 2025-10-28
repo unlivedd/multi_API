@@ -1,3 +1,13 @@
+﻿document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll(".query-tag").forEach((tag) => {
+    tag.addEventListener("click", function () {
+      const query = this.getAttribute("data-query");
+      document.getElementById("searchQuery").value = query;
+      document.getElementById("booksForm").dispatchEvent(new Event("submit"));
+    });
+  });
+});
+
 document
   .getElementById("booksForm")
   .addEventListener("submit", async function (e) {
@@ -15,7 +25,6 @@ document
     resultsDiv.innerHTML = '<div class="loading">🔍 Поиск книг...</div>';
 
     try {
-      // Бесплатный API книг - Open Library
       const response = await fetch(
         `https://openlibrary.org/search.json?q=${encodeURIComponent(
           query
@@ -79,7 +88,6 @@ document
       console.error("Error fetching books:", error);
       resultsDiv.innerHTML = `<div class="error">${error.message}</div>`;
 
-      // Демо-данные на случай ошибки
       setTimeout(() => {
         const demoBooks = getDemoBooks(query);
         resultsDiv.innerHTML = demoBooks;
@@ -87,7 +95,6 @@ document
     }
   });
 
-// Функция для демо-данных книг
 function getDemoBooks(query) {
   const demoBooks = {
     javascript: [
@@ -145,12 +152,3 @@ function getDemoBooks(query) {
 
   return html;
 }
-
-// Обработчики для популярных запросов
-document.querySelectorAll(".query-tag").forEach((tag) => {
-  tag.addEventListener("click", function () {
-    const query = this.getAttribute("data-query");
-    document.getElementById("searchQuery").value = query;
-    document.getElementById("booksForm").dispatchEvent(new Event("submit"));
-  });
-});

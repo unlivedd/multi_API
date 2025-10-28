@@ -1,10 +1,9 @@
-document.addEventListener("DOMContentLoaded", function () {
+﻿document.addEventListener("DOMContentLoaded", function () {
   const resultsDiv = document.getElementById("cryptoResults");
   const loadTopBtn = document.getElementById("loadTopCrypto");
   const searchBtn = document.getElementById("searchCrypto");
   const searchInput = document.getElementById("cryptoSearch");
 
-  // Загружаем топ криптовалют при загрузке страницы
   loadTopCryptocurrencies();
 
   loadTopBtn.addEventListener("click", loadTopCryptocurrencies);
@@ -32,7 +31,6 @@ async function loadTopCryptocurrencies() {
     '<div class="loading">₿ Загрузка топ криптовалют...</div>';
 
   try {
-    // CoinGecko API - бесплатный, без ключа
     const response = await fetch(
       "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=10&page=1&sparkline=false"
     );
@@ -67,9 +65,15 @@ async function loadTopCryptocurrencies() {
                         </div>
                     </div>
                     <div class="crypto-info">
-                        <p><strong>💵 Цена:</strong> $${crypto.current_price.toLocaleString()}</p>
-                        <p><strong>💰 Рыночная капитализация:</strong> $${crypto.market_cap.toLocaleString()}</p>
-                        <p><strong>📊 Объем (24ч):</strong> $${crypto.total_volume.toLocaleString()}</p>
+                        <p><strong>💵 Цена:</strong> $${
+                          crypto.current_price?.toLocaleString() || "N/A"
+                        }</p>
+                        <p><strong>💰 Рыночная капитализация:</strong> $${
+                          crypto.market_cap?.toLocaleString() || "N/A"
+                        }</p>
+                        <p><strong>📊 Объем (24ч):</strong> $${
+                          crypto.total_volume?.toLocaleString() || "N/A"
+                        }</p>
                         <p class="${changeClass}"><strong>${changeIcon} Изменение (24ч):</strong> ${
         priceChange ? priceChange.toFixed(2) : "0"
       }%</p>
@@ -98,7 +102,6 @@ async function searchCryptocurrency(query) {
   resultsDiv.innerHTML = '<div class="loading">🔍 Поиск криптовалюты...</div>';
 
   try {
-    // Поиск по ID криптовалюты
     const response = await fetch(
       `https://api.coingecko.com/api/v3/coins/${query}?localization=false&tickers=false&market_data=true&community_data=false&developer_data=false&sparkline=false`
     );
@@ -140,16 +143,6 @@ async function searchCryptocurrency(query) {
                       crypto.last_updated
                     ).toLocaleString("ru-RU")}</p>
                 </div>
-                ${
-                  crypto.description && crypto.description.ru
-                    ? `
-                <div class="crypto-description">
-                    <h4>📖 Описание:</h4>
-                    <p>${crypto.description.ru.substring(0, 300)}...</p>
-                </div>
-                `
-                    : ""
-                }
             </div>
         `;
 
@@ -158,7 +151,6 @@ async function searchCryptocurrency(query) {
     console.error("Error searching crypto:", error);
     resultsDiv.innerHTML = `<div class="error">${error.message}. Попробуйте найти другую криптовалюту.</div>`;
 
-    // Показываем популярные варианты
     setTimeout(() => {
       showCryptoSearchSuggestions(query);
     }, 2000);
@@ -231,7 +223,6 @@ function showCryptoSearchSuggestions(query) {
 
   document.getElementById("cryptoResults").innerHTML = html;
 
-  // Добавляем обработчики для предложений
   document.querySelectorAll(".suggestion-tag").forEach((tag) => {
     tag.addEventListener("click", function () {
       document.getElementById("cryptoSearch").value =
