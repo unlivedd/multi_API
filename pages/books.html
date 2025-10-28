@@ -4,9 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Поиск книг</title>
-    <script type="module" crossorigin src="/multi_API/assets/books-Dj2B1BGr.js"></script>
-    <link rel="modulepreload" crossorigin href="/multi_API/assets/style-nyQ6SB6o.js">
-    <link rel="stylesheet" crossorigin href="/multi_API/assets/style-4_LfTmSB.css">
+    <script type="module" crossorigin src="/multi_API/assets/books-DIWQhlCI.js"></script>
+    <link rel="modulepreload" crossorigin href="/multi_API/assets/style-QNo7u4vY.js">
+    <link rel="stylesheet" crossorigin href="/multi_API/assets/style-Cyi6xIlB.css">
   </head>
   <body>
     <div class="container">
@@ -25,7 +25,30 @@
       <main>
         <section class="api-section">
           <h2>Найдите книги по названию или автору</h2>
-          <p>Страница в разработке...</p>
+          <form id="booksForm">
+            <div class="form-group">
+              <label for="searchQuery">Поисковый запрос:</label>
+              <input
+                type="text"
+                id="searchQuery"
+                placeholder="Название книги, автор или ключевые слова"
+                required
+              />
+            </div>
+            <button type="submit" class="submit-btn">Найти книги</button>
+          </form>
+          <div class="popular-queries">
+            <p>
+              🔍 Попробуйте:
+              <span class="query-tag" data-query="javascript">javascript</span>
+              <span class="query-tag" data-query="harry potter"
+                >harry potter</span
+              >
+              <span class="query-tag" data-query="stephen king"
+                >stephen king</span
+              >
+            </p>
+          </div>
           <div id="booksResults"></div>
         </section>
       </main>

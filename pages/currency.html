@@ -4,9 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Курсы валют</title>
-    <script type="module" crossorigin src="/multi_API/assets/currency-DWc5NHVI.js"></script>
-    <link rel="modulepreload" crossorigin href="/multi_API/assets/style-nyQ6SB6o.js">
-    <link rel="stylesheet" crossorigin href="/multi_API/assets/style-4_LfTmSB.css">
+    <script type="module" crossorigin src="/multi_API/assets/currency-DsQ80IPa.js"></script>
+    <link rel="modulepreload" crossorigin href="/multi_API/assets/style-QNo7u4vY.js">
+    <link rel="stylesheet" crossorigin href="/multi_API/assets/style-Cyi6xIlB.css">
   </head>
   <body>
     <div class="container">
@@ -25,7 +25,79 @@
       <main>
         <section class="api-section">
           <h2>Конвертация валют</h2>
-          <p>Страница в разработке...</p>
+          <form id="currencyForm">
+            <div class="form-group">
+              <label for="amount">Сумма:</label>
+              <input
+                type="number"
+                id="amount"
+                value="100"
+                min="0.01"
+                step="0.01"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="fromCurrency">Из валюты:</label>
+              <select id="fromCurrency" required>
+                <option value="USD">USD - Доллар США</option>
+                <option value="EUR">EUR - Евро</option>
+                <option value="RUB" selected>RUB - Российский рубль</option>
+                <option value="GBP">GBP - Фунт стерлингов</option>
+                <option value="JPY">JPY - Японская иена</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="toCurrency">В валюту:</label>
+              <select id="toCurrency" required>
+                <option value="USD" selected>USD - Доллар США</option>
+                <option value="EUR">EUR - Евро</option>
+                <option value="RUB">RUB - Российский рубль</option>
+                <option value="GBP">GBP - Фунт стерлингов</option>
+                <option value="JPY">JPY - Японская иена</option>
+              </select>
+            </div>
+            <button type="submit" class="submit-btn">Конвертировать</button>
+          </form>
+
+          <div class="quick-conversions">
+            <h4>🚀 Быстрые конвертации:</h4>
+            <div class="quick-buttons">
+              <button
+                type="button"
+                class="quick-btn"
+                data-from="USD"
+                data-to="EUR"
+              >
+                USD → EUR
+              </button>
+              <button
+                type="button"
+                class="quick-btn"
+                data-from="EUR"
+                data-to="USD"
+              >
+                EUR → USD
+              </button>
+              <button
+                type="button"
+                class="quick-btn"
+                data-from="RUB"
+                data-to="USD"
+              >
+                RUB → USD
+              </button>
+              <button
+                type="button"
+                class="quick-btn"
+                data-from="USD"
+                data-to="RUB"
+              >
+                USD → RUB
+              </button>
+            </div>
+          </div>
+
           <div id="currencyResults"></div>
         </section>
       </main>
